@@ -114,8 +114,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
   <div>
     <div class="kicker">🏆 12 月韭菜王盃 12/1 開跑・全台灣同一個股市</div>
     <h1>你是韭菜嗎？</h1>
-    <p class="answer">看到快訊就衝、賠錢就死抱、一賣就漲回來……</p>
-    <p class="lead"><b>一款用假錢玩股票的手機遊戲。</b>給你 500 萬，全台灣玩家看同一個股市，一起搶漲停、躲跌停。每個月比一次誰賺最多，目標把身家賺到 <b>1 億</b>。<br>賠的是假錢，學到的是真的。</p>
+    <p class="lead"><b>用 500 萬假錢玩股票的手機遊戲。</b>全台灣同一個股市，每個月比誰賺最多。賠的是假錢，學到的是真的。</p>
     <a class="cta" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=meta_ad_1&amp;mt=8">在 App Store 免費下載</a>
     <div class="note">iPhone 專用・普遍級・免費玩，不用註冊</div>
   </div>
@@ -214,5 +213,10 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 </div></footer>
 
 <div class="dock"><b>誰是韭菜王<span>免費玩・500 萬虛擬資金</span></b><a class="cta" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=meta_ad_1&amp;mt=8">免費下載</a></div>
+<script>
+(function(){var ua=navigator.userAgent||'';var ios=/iPhone|iPad|iPod/.test(ua);var inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\//.test(ua);
+if(!ios||!inapp)return;
+document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var web=a.href;var t=Date.now();location.href=web.replace('https://','itms-apps://');setTimeout(function(){if(!document.hidden&&Date.now()-t<2500)location.href=web;},1200);});});})();
+</script>
 </body>
 </html>
