@@ -87,15 +87,17 @@ footer a{color:var(--brown)}
 @media (max-width:860px){.tops,.grid,.apps{grid-template-columns:1fr}}
 @media (max-width:520px){.brand span{display:none}}
 @view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}
-.quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0}
-.quote .px{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
-.quote .chg{font-size:20px;font-weight:900}
-.quote .dt{color:var(--mute);font-size:14px}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
-.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.kv b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
-.kv span{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
-.sum{background:#fff;border-left:5px solid var(--green);border-radius:10px;padding:10px 14px;margin:14px 0 0;font-size:15.5px}
+.sh{padding-top:16px}
+.sh h1{font-size:26px;margin:0}.sh h1 small{font-size:15px;color:var(--mute);font-weight:500;margin-left:4px}
+.quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:2px 0 10px}
+.quote .px{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.quote .chg{font-size:18px;font-weight:900}
+.quote .dt{color:var(--mute);font-size:13.5px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kv div{padding:7px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kv b{display:block;font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap}
+.kv span{font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum{background:#fff;border-left:5px solid var(--green);border-radius:10px;padding:9px 14px;margin:12px 0 0;font-size:15px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .rng{display:flex;flex-wrap:wrap;gap:6px}.rng .panes,.rng .lg{flex-basis:100%}
 .rng input{position:absolute;opacity:0;pointer-events:none}
@@ -127,7 +129,7 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 .kbar span{font-size:14.5px;line-height:1.5;flex:1}.kbar b{display:block;font-size:16px;color:#FFD54A}
 .kbar i{font-style:normal;font-weight:700;background:var(--red);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:14px}
 @media (max-width:860px){.two{grid-template-columns:1fr}.grid3s{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.quote .px{font-size:36px}
+@media (max-width:640px){.kv div{padding:6px 8px}.kv span{font-size:14.5px}.quote .px{font-size:36px}
 .kbar{flex-wrap:wrap}.kbar span{flex:1 1 60%}.kbar i{flex:1 0 100%;text-align:center}}
 </style>
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -137,7 +139,7 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 <nav class="snav" aria-label="財經網站選單"><div class="wrap"><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/news/">財經早報</a><a class="on" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">熱門個股</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/etf-dividend/">ETF 除息</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">休市日</a></div></nav>
 <div class="wrap head"><span class="kicker">熱門個股</span><h1>熱門台股、ETF 股價一覽</h1>
 <p class="lead">點進去看股價線圖、成交量、三大法人、融資融券和配息紀錄。每個交易日收盤後自動更新。</p>
-<p class="upd">資料更新：2027/01/02 18:39（台灣時間）</p></div>
+<p class="upd">資料更新：2027/01/02 18:55（台灣時間）</p></div>
 <main class="wrap"><div class="grid3s" style="margin-top:16px"><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/2330/"><b>台積電</b><small>2330・股票</small><span class="p">2,150 <span class="neg" style="font-size:15px">-1.15%</span></span></a><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/0050/"><b>元大台灣50</b><small>0050・ETF</small><span class="p">90.9 <span class="neg" style="font-size:15px">-0.66%</span></span></a><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/0056/"><b>元大高股息</b><small>0056・ETF</small><span class="p">45.46 <span class="neg" style="font-size:15px">-0.66%</span></span></a></div>
 <a class="kbar" data-goatcounter-click="stocks-index-banner" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><span><b>想試試看自己會不會選股？</b>《誰是韭菜王》用 500 萬虛擬資金練買賣，全台同一個模擬股市一起比。</span><i>免費玩 ›</i></a>
 <h2>🎮 看完行情，用假錢練一下</h2>
