@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/probe_stock.py | tee _debug/probe_log.txt
+      - run: mkdir -p _debug && python3 tools/probe_stock.py | tee _debug/probe_log.txt
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
