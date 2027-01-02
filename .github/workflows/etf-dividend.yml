@@ -1,11 +1,13 @@
-name: 財經網站資料更新（除息、休市日）
+name: 財經網站資料更新（個股、除息、休市日）
 on:
   schedule:
     - cron: "10 23 * * 0-4"   # 台灣 週一～週五 07:10
     - cron: "40 7 * * 1-5"    # 台灣 週一～週五 15:40（收盤後）
+    - cron: "20 9 * * 1-5"    # 台灣 週一～週五 17:20（三大法人）
+    - cron: "40 13 * * 1-5"   # 台灣 週一～週五 21:40（融資融券）
   push:
     branches: [main]
-    paths: ["tools/build_exdiv.py", "tools/build_holidays.py", ".github/workflows/etf-dividend.yml"]
+    paths: ["tools/build_exdiv.py", "tools/build_holidays.py", "tools/build_stocks.py", ".github/workflows/etf-dividend.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,20 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: 抓資料、產生網頁
         run: |
           python3 tools/build_exdiv.py
           python3 tools/build_holidays.py
+          python3 tools/build_stocks.py || echo "個股資料這次有部分沒抓到"
           python3 tools/build_news.py
       - name: 存檔上線
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add etf-dividend holidays sitemap.xml
+          git add etf-dividend holidays stocks sitemap.xml
           git diff --cached --quiet && exit 0
-          git commit -q -m "財經網站：除息、休市日自動更新"
+          git commit -q -m "財經網站：個股、除息、休市日自動更新"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q && exit 0; sleep 10; done
           exit 1
