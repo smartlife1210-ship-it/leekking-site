@@ -1,0 +1,6 @@
+休市日：https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule → 26 筆
+上市預告表：https://www.twse.com.tw/rwd/zh/exRight/TWT48U?response=json → 12 筆
+上櫃預告表：https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost → 10 筆
+上市收盤：https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL → 1377 筆
+上櫃收盤：https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes → 5064 筆
+完成：1 個月，本月 17 筆
