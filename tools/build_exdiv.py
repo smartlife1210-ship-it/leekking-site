@@ -207,11 +207,10 @@ def parse_holidays(js):
     out = {}
     for d, name, desc in rows:
         day = roc_date(d)
-        text = f"{name}{desc}"
         if not day:
             continue
-        # 開始交易日、最後交易日是有開盤的日子，不算休市
-        if re.search(r"(開始|最後)交易", text) and "無交易" not in text:
+        # 開始交易日、最後交易日是有開盤的日子，不算休市（只看名稱，說明裡常寫別天的「無交易」）
+        if re.search(r"(開始|最後)交易", str(name)):
             continue
         out[day.isoformat()] = re.sub(r"<[^>]+>", "", str(name)).strip()
     return out
@@ -260,7 +259,7 @@ def update(offline):
     if tp is not None:
         markets_ok.add("上櫃")
 
-    months = {r["date"][:7] for r in fresh.values()}
+    months = {r["date"][:7] for r in fresh.values() if r["date"] >= now[:8] + "01"}
     months |= {p.stem for p in DATA.glob("????-??.json")}
     for ym in sorted(months):
         p = month_file(ym)
@@ -273,6 +272,9 @@ def update(offline):
             new[k] = x
         for k, r in fresh.items():
             if r["date"][:7] != ym:
+                continue
+            # 已經過了、以前沒記到的就不補（那個月的資料不完整，放了會誤導）
+            if r["date"] < now and k not in new:
                 continue
             x = dict(new.get(k, {}))
             x.update({kk: v for kk, v in r.items() if v is not None or kk not in x})
