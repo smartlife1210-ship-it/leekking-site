@@ -12,6 +12,10 @@ import pathlib
 import re
 import sys
 import time
+import email.utils
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_exdiv import TZ, WEEK, esc, get, log, roc_date  # noqa: E402
@@ -27,8 +31,26 @@ PAUSE = 3.5  # 證交所有流量限制，每次之間停一下
 # 代號, 名稱, 類型, 一句話介紹（自己寫的，不放投資建議）
 STOCKS = [
     ("2330", "台積電", "股票", "全球最大的晶圓代工廠，台股市值第一，也是台灣50 裡比重最高的成分股。"),
+    ("2317", "鴻海", "股票", "全球最大的電子代工廠，長期幫蘋果組裝 iPhone，近年也做 AI 伺服器和電動車。"),
+    ("2454", "聯發科", "股票", "台灣最大的 IC 設計公司，手機晶片出貨量全球名列前茅。"),
+    ("2303", "聯電", "股票", "台灣第二大的晶圓代工廠，主要做成熟製程。"),
+    ("2308", "台達電", "股票", "電源供應器大廠，也做散熱、工業自動化和電動車零組件。"),
+    ("3481", "群創", "股票", "面板大廠，生產液晶面板，近年也跨足半導體封裝。"),
+    ("2409", "友達", "股票", "面板大廠，生產各種尺寸的顯示器面板。"),
+    ("2327", "國巨", "股票", "全球主要的被動元件廠，做電阻、電容等電子零件。"),
+    ("6770", "力積電", "股票", "力晶集團旗下的記憶體和晶圓代工廠。"),
+    ("2344", "華邦電", "股票", "記憶體廠，生產 DRAM 和快閃記憶體。"),
+    ("2408", "南亞科", "股票", "台塑集團旗下的 DRAM 記憶體廠。"),
+    ("1303", "南亞", "股票", "台塑集團旗下的公司，做塑膠加工和電子材料。"),
+    ("2603", "長榮", "股票", "台灣最大的貨櫃航運公司。"),
+    ("2881", "富邦金", "股票", "大型金控，旗下有富邦人壽、台北富邦銀行等公司。"),
+    ("2891", "中信金", "股票", "大型金控，旗下有中國信託銀行、台灣人壽等公司。"),
     ("0050", "元大台灣50", "ETF", "追蹤台灣市值前 50 大公司的 ETF，買一張等於一次買進台股的大公司。"),
     ("0056", "元大高股息", "ETF", "挑選預測殖利率較高的股票組成的 ETF，每季配息，是存股族常見的選擇之一。"),
+    ("00878", "國泰永續高股息", "ETF", "挑選 ESG 評分較好、殖利率較高的股票組成的 ETF，每季配息，受益人數很多。"),
+    ("00919", "群益台灣精選高息", "ETF", "挑選殖利率較高的股票組成的 ETF，每季配息。"),
+    ("00929", "復華台灣科技優息", "ETF", "從科技股裡挑殖利率較高的公司組成的 ETF，每月配息。"),
+    ("00406A", "主動中信台灣收益", "ETF", "主動式 ETF，由基金經理人挑選台股，目標是穩定配息。"),
 ]
 
 
@@ -193,8 +215,58 @@ def update(stocks, today):
     except Exception as e:  # noqa: BLE001
         log(f"本益比失敗 {e!r}")
 
+    # 5. 相關新聞：Google 新聞的標題和連結（只放標題、連到原網站）
+    for code, name, kind, _ in stocks:
+        q = urllib.parse.quote(f"{name} {code}" if kind == "ETF" else f"{name} 股價 OR {name} 營收 OR {name} 法人")
+        try:
+            data[code]["gnews"] = fetch_gnews(q, name, code)
+        except Exception as e:  # noqa: BLE001
+            log(f"{code} 新聞失敗 {e!r}")
+
     for c in codes:
         save(c, data[c])
+
+
+def fetch_gnews(q, name, code):
+    url = f"https://news.google.com/rss/search?q={q}+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        root = ET.fromstring(r.read())
+    out, seen = [], set()
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        src = (it.findtext("source") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        if src and title.endswith(" - " + src):
+            title = title[: -len(src) - 3].strip()
+        if not title or not link.startswith("https://") or (name not in title and code not in title):
+            continue
+        key = re.sub(r"\W", "", title)[:18]
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            when = email.utils.parsedate_to_datetime(it.findtext("pubDate")).astimezone(TZ).strftime("%Y-%m-%d %H:%M")
+        except Exception:  # noqa: BLE001
+            when = ""
+        out.append({"title": title[:80], "source": src[:30], "url": link, "time": when})
+    out.sort(key=lambda x: x["time"], reverse=True)
+    return out[:6]
+
+
+def own_news(name, code):
+    """早報裡提到這檔的新聞（自己寫的摘要）。"""
+    out = []
+    for p in sorted((ROOT / "news" / "data").glob("????-??-??.json"), reverse=True)[:14]:
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        items = list(d.get("top", [])) + [x for sec in d.get("sections", []) for x in sec.get("items", [])]
+        for it in items:
+            if name in it.get("title", "") or name in it.get("summary", "") or code in it.get("title", ""):
+                out.append({**it, "date": d["date"]})
+    return out[:3]
 
 
 # ---------- 畫圖（靜態 SVG） ----------
@@ -337,6 +409,11 @@ table.t th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;pad
 table.t td{text-align:right;padding:7px 6px;border-bottom:1px dashed var(--line)}
 table.t th:first-child,table.t td:first-child{text-align:left}
 .pos{color:var(--red);font-weight:700}.neg{color:var(--down);font-weight:700}
+.nws{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.nws li{padding:10px 14px;border-top:1px dashed var(--line)}.nws li:first-child{border-top:0}
+.nws b{font-size:16px;line-height:1.45}.nws a{text-decoration:none}.nws a:hover b{text-decoration:underline}
+.nws .nm{display:block;font-size:13px;color:var(--mute);margin-top:3px}.nws .nm a{color:var(--brown);font-weight:700}
+.nws p.s{margin:3px 0 0;font-size:14.5px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .up5{background:#fff;border:2px solid var(--red);border-radius:14px;padding:10px 14px;margin:0 0 10px}
 .grid3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -502,6 +579,18 @@ def stock_page(code, name, kind, intro, d, others):
 <tr><th>除息日</th><th>每股配息</th><th>除息前收盤</th><th>單次殖利率</th></tr>{div_rows or '<tr><td colspan="4">近三年沒有配息紀錄</td></tr>'}</table>
 {f'<p class="note">近一年合計配息 {fmt(cash_12m, 4)} 元，以最新收盤價算約 {cash_12m / c * 100:.2f}%。</p>' if cash_12m else ''}</div></section>"""
 
+    mine = own_news(name, code)
+    gn = d.get("gnews") or []
+    news_html = ""
+    if mine or gn:
+        li = "".join(
+            f'<li><b>{esc(x["title"])}</b><p class="s">{esc(x["summary"])}</p><span class="nm">{md(x["date"])}早報・<a href="{esc(x["url"])}" target="_blank" rel="noopener nofollow">看原文：{esc(x["source"])} ›</a></span></li>'
+            for x in mine)
+        li += "".join(
+            f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener nofollow"><b>{esc(x["title"])}</b></a><span class="nm">{esc(x["source"])}{"・" + x["time"][5:10].replace("-", "/") if x["time"] else ""}</span></li>'
+            for x in gn)
+        news_html = f'<section><h2>📰 {esc(name)}相關新聞 <small>最近一週，點標題看原文</small></h2><ul class="nws">{li}</ul></section>'
+
     faq = [
         (f"{name}股價多久更新一次？", "每個交易日收盤後自動更新，三大法人大約傍晚、融資融券大約晚上公布後補上。這頁不是盤中即時報價。"),
         ("月線、季線是什麼？", "月線是最近 20 個交易日收盤價的平均，季線是最近 60 個交易日的平均，用來看股價比最近一段時間的平均高還是低。"),
@@ -521,6 +610,7 @@ def stock_page(code, name, kind, intro, d, others):
 <div class="kv">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in kv)}</div>
 <p class="sum">{summary}</p>
 {inst_html}
+{news_html}
 <a class="kbar" data-goatcounter-click="stocks-leekking-banner" href="{esc(DL)}"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><span><b>看懂法人在買什麼了嗎？</b>《誰是韭菜王》用 500 萬虛擬資金，在全台同一個模擬股市練買賣，賠的是假錢。</span><i>免費玩 ›</i></a>
 <div class="two">{margin_html}{div_html}</div>
 <a class="pzbar" data-goatcounter-click="stocks-puzzle-banner" href="{PZ_SITE}"><img src="{PZ_ICON}" alt="韭菜轉珠"><span><b>{'台積電也在遊戲裡' if code == '2330' else '看完行情，休息一下？'}</b>《韭菜轉珠》把台灣50 變成角色，從萬點崩盤打到 AI 行情，把作空的空軍轉下來！</span><i>免費玩 ›</i></a>
