@@ -1,0 +1,29 @@
+name: ETF 除息行事曆
+on:
+  push:
+    branches: [exdiv-preview]
+    paths: ["tools/build_exdiv.py", ".github/workflows/etf-dividend.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: exdiv
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 抓資料、產生網頁
+        run: |
+          mkdir -p _debug
+          python3 tools/build_exdiv.py 2>&1 | tee _debug/log.txt
+          curl -s -m 30 https://www.tpex.org.tw/openapi/swagger.json -o _debug/tpex_swagger.json || true
+      - name: 存回測試分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add etf-dividend _debug
+          git diff --cached --quiet || git commit -q -m "ETF 除息行事曆：測試抓資料"
+          git push

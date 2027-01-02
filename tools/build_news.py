@@ -339,6 +339,10 @@ def feed_xml(dates, data):
 def sitemap(dates):
     urls = [(SITE, None), (SITE + "news/", dates[0]), (SITE + "news/archive.html", dates[0])]
     urls += [(SITE + f"news/{x}.html", x) for x in dates]
+    ex = ROOT / "etf-dividend"
+    if (ex / "index.html").exists():
+        urls.append((SITE + "etf-dividend/", None))
+        urls += [(SITE + f"etf-dividend/{p.name}", None) for p in sorted(ex.glob("????-??.html"))]
     rows = "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls
     )
