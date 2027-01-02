@@ -96,10 +96,16 @@ def update(stocks, today):
     # 1. 每日股價：第一次補 13 個月，之後只抓這個月和上個月
     for code, *_ in stocks:
         d = data[code]
-        need = months_back(today, 13) if len(d["daily"]) < 200 else months_back(today, 2)
+        old = (today - dt.timedelta(days=380)).isoformat()
+        need = months_back(today, 14) if not any(k <= old for k in d["daily"]) else months_back(today, 2)
+        need = [m for m in need if f"{code}:{m}" not in d.setdefault("nodata", [])]
         for ym in need:
             try:
-                d["daily"].update(fetch_month(code, ym))
+                got = fetch_month(code, ym)
+                d["daily"].update(got)
+                # 還沒上市的月份記下來，之後不再重抓
+                if not got and ym < today.strftime("%Y-%m"):
+                    d["nodata"].append(f"{code}:{ym}")
             except Exception as e:  # noqa: BLE001
                 log(f"{code} {ym} 股價失敗 {e!r}")
         log(f"{code} 股價 {len(d['daily'])} 天")
