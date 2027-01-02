@@ -208,7 +208,7 @@ def page(title, desc, canon, body, jsonld, og_title=None):
 {body}
 <footer><div class="wrap">
 <p>本頁每天自動整理各大媒體的公開新聞，只寫重點摘要，完整內容請點「看原文」到原網站閱讀。行情數字以各來源報導為準，可能有延遲或誤差。內容僅供參考，不是投資建議。</p>
-<p><a href="{SITE}news/archive.html">歷史早報</a> · <a href="{SITE}">誰是韭菜王</a> · <a href="{PZ_SITE}">韭菜轉珠</a> · 思潮行者工作室出品</p>
+<p><a href="{SITE}news/archive.html">歷史早報</a> · <a href="{SITE}etf-dividend/">ETF 除息行事曆</a> · <a href="{SITE}">誰是韭菜王</a> · <a href="{PZ_SITE}">韭菜轉珠</a> · 思潮行者工作室出品</p>
 </div></footer>
 </body>
 </html>
@@ -235,6 +235,7 @@ def issue_html(d, all_dates, latest):
     ]
     if d.get("watch"):
         chips.append('<a href="#watch">接下來關注</a>')
+    chips.append(f'<a data-goatcounter-click="news-exdiv-chip" href="{SITE}etf-dividend/">📅 ETF 除息行事曆</a>')
     ticks = []
     for m in d.get("markets", []):
         t = tone(m.get("chg"))
@@ -339,6 +340,10 @@ def feed_xml(dates, data):
 def sitemap(dates):
     urls = [(SITE, None), (SITE + "news/", dates[0]), (SITE + "news/archive.html", dates[0])]
     urls += [(SITE + f"news/{x}.html", x) for x in dates]
+    ex = ROOT / "etf-dividend"
+    if (ex / "index.html").exists():
+        urls.append((SITE + "etf-dividend/", None))
+        urls += [(SITE + f"etf-dividend/{p.name}", None) for p in sorted(ex.glob("????-??.html"))]
     rows = "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls
     )
