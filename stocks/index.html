@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>熱門台股、ETF 股價一覽：台積電、0050、0056…｜誰是韭菜王</title>
+<meta name="description" content="熱門台股和 ETF 的股價線圖、成交量、三大法人、融資融券和配息紀錄，每天收盤後自動更新。">
+<link rel="canonical" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="熱門台股、ETF 股價一覽：台積電、0050、0056…｜誰是韭菜王">
+<meta property="og:description" content="熱門台股和 ETF 的股價線圖、成交量、三大法人、融資融券和配息紀錄，每天收盤後自動更新。">
+<meta property="og:url" content="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">
+<meta property="og:image" content="https://smartlife1210-ship-it.github.io/leekking-site/news/og.jpg">
+<meta property="og:locale" content="zh_TW">
+<link rel="icon" href="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "熱門台股、ETF 股價一覽", "url": "https://smartlife1210-ship-it.github.io/leekking-site/stocks/"}</script>
+<style>
+:root{color-scheme:light;--bg:#FFF4D8;--bg2:#FBE7B5;--card:#FFFBF0;--line:#EAD7A8;--ink:#2B2418;--mute:#7A6A4E;--green:#1E5631;--red:#D2222D;--down:#1F8A4C;--brown:#8A5A1E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:5;background:rgba(255,244,216,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}
+.bar img{width:34px;height:34px;border-radius:9px}
+.brand{font-weight:900;font-size:17px;color:var(--green);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--mute);font-weight:500;margin-left:6px;font-size:13px}
+.bar .cta{margin-left:auto}
+.cta{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:0 4px 0 #9E1620;white-space:nowrap}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #9E1620}
+.head{padding-top:26px;padding-bottom:6px}
+.kicker{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:2px 10px;letter-spacing:.05em}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25;margin:10px 0 6px;font-weight:900}
+.date{color:var(--mute);font-size:14px;margin:0}
+.lead{font-size:17px;margin:10px 0 0;max-width:46em}
+.upd{color:var(--mute);font-size:13px;margin:6px 0 0}
+.tick{display:flex;gap:10px;overflow-x:auto;padding:16px 0 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.tick::-webkit-scrollbar{height:6px}.tick::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.q{flex:0 0 auto;min-width:138px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;scroll-snap-align:start}
+.q b{display:block;font-size:12.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+.q .v{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.q .c{font-size:13px;font-weight:700;margin-left:4px}
+.q .y{display:block;font-size:12px;color:var(--mute)}
+.up{color:var(--red)}.down{color:var(--down)}
+.note{color:var(--mute);font-size:12.5px;margin:2px 0 0}
+nav.chips{position:sticky;top:56px;z-index:4;background:rgba(255,244,216,.96);border-bottom:1px solid var(--line);margin-top:14px}
+nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:9px max(4vw,16px)}
+nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;white-space:nowrap}
+nav.chips a:hover{border-color:var(--green);color:var(--green)}
+section{scroll-margin-top:112px}
+h2{font-size:21px;font-weight:900;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
+h2 small{font-size:13px;color:var(--mute);font-weight:500}
+.tops{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.top{background:#fff;border:2px solid var(--green);border-radius:16px;padding:16px 16px 14px;position:relative}
+.top .n{position:absolute;top:-12px;left:14px;background:var(--green);color:#fff;font-weight:900;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.top h3{font-size:18px;line-height:1.4;margin:6px 0 6px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 8px}
+.sec h2{margin:10px 0 2px;font-size:19px}
+.it{padding:12px 0;border-top:1px dashed var(--line)}
+.sec h2+.it{border-top:0}
+.it h3{font-size:16.5px;line-height:1.45;margin:0 0 4px}
+p.s{margin:0;color:#3d3426;font-size:15px}
+.src{display:inline-block;margin-top:6px;font-size:13px;color:var(--brown);font-weight:700;text-decoration:none}
+.src:hover{text-decoration:underline}
+.watch{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px 12px 36px;margin:0}
+.watch li{margin:4px 0}
+.pzbar{display:flex;align-items:center;gap:12px;margin:22px 0 0;background:#2A1A4A;color:#fff;text-decoration:none;border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #120a22}
+.pzbar img{width:52px;height:52px;border-radius:12px;flex:0 0 auto}
+.pzbar span{font-size:14.5px;line-height:1.5;flex:1}.pzbar b{display:block;font-size:16px;color:#FFD54A}
+.pzbar i{font-style:normal;font-weight:700;background:var(--red);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:14px}
+.apps{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.app{display:flex;gap:14px;align-items:flex-start;background:var(--green);color:#fff;border-radius:18px;padding:18px}
+.app.pz{background:#2A1A4A}
+.app img{width:60px;height:60px;border-radius:14px;flex:0 0 auto;background:#fff}
+.app b{font-size:17px;display:block}
+.app p{margin:2px 0 10px;font-size:14.5px;opacity:.92}
+.app .cta{box-shadow:0 4px 0 #0d2e19;margin:0 8px 6px 0}
+.app.pz .cta{box-shadow:0 4px 0 #120a22}.app .cta.gp{background:#1a1a1a}
+.app .alt{color:#fff;font-size:13.5px;white-space:nowrap}
+.past{display:flex;flex-wrap:wrap;gap:8px}
+.past a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.past a:hover{border-color:var(--green)}
+.arch li{margin:8px 0}.arch a{font-weight:700}
+footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer a{color:var(--brown)}
+@media (max-width:860px){.tops,.grid,.apps{grid-template-columns:1fr}}
+@media (max-width:520px){.brand span{display:none}}
+@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}
+.quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0}
+.quote .px{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.quote .chg{font-size:20px;font-weight:900}
+.quote .dt{color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kv b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.kv span{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
+.sum{background:#fff;border-left:5px solid var(--green);border-radius:10px;padding:10px 14px;margin:14px 0 0;font-size:15.5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.rng{display:flex;flex-wrap:wrap;gap:6px}.rng .panes,.rng .lg{flex-basis:100%}
+.rng input{position:absolute;opacity:0;pointer-events:none}
+.rng label{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.rng input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.rng input:focus-visible+label{outline:2px solid var(--ink)}
+.pane{display:none}
+#r1:checked~.panes .p1,#r3:checked~.panes .p3,#r6:checked~.panes .p6,#r12:checked~.panes .p12{display:block}
+svg.ch{width:100%;max-width:760px;height:auto;display:block}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:6px 0 0}
+.lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}
+.lg i.sq{height:10px;width:10px;border-radius:2px}
+table.t{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+table.t th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.t td{text-align:right;padding:7px 6px;border-bottom:1px dashed var(--line)}
+table.t th:first-child,table.t td:first-child{text-align:left}
+.pos{color:var(--red);font-weight:700}.neg{color:var(--down);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.up5{background:#fff;border:2px solid var(--red);border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.grid3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.sc:hover{border-color:var(--green)}
+.sc b{font-size:17px}.sc small{color:var(--mute);margin-left:6px}
+.sc .p{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 10px}
+.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 2px;font-size:15px}
+.kbar{display:flex;align-items:center;gap:12px;margin:18px 0 0;background:var(--green);color:#fff;text-decoration:none;border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0d2e19}
+.kbar img{width:52px;height:52px;border-radius:12px;flex:0 0 auto;background:#fff}
+.kbar span{font-size:14.5px;line-height:1.5;flex:1}.kbar b{display:block;font-size:16px;color:#FFD54A}
+.kbar i{font-style:normal;font-weight:700;background:var(--red);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:14px}
+@media (max-width:860px){.two{grid-template-columns:1fr}.grid3s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.quote .px{font-size:36px}
+.kbar{flex-wrap:wrap}.kbar span{flex:1 1 60%}.kbar i{flex:1 0 100%;text-align:center}}
+</style>
+<script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><a class="brand" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">熱門個股<span>誰是韭菜王整理</span></a><a class="cta" data-goatcounter-click="stocks-dl-header" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8">免費玩模擬股市</a></div></header>
+<nav class="snav" aria-label="財經網站選單"><div class="wrap"><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/news/">財經早報</a><a class="on" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">熱門個股</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/etf-dividend/">ETF 除息</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">休市日</a></div></nav>
+<div class="wrap head"><span class="kicker">熱門個股</span><h1>熱門台股、ETF 股價一覽</h1>
+<p class="lead">點進去看股價線圖、成交量、三大法人、融資融券和配息紀錄。每個交易日收盤後自動更新。</p>
+<p class="upd">資料更新：2027/01/02 18:34（台灣時間）</p></div>
+<main class="wrap"><div class="grid3s" style="margin-top:16px"><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/2330/"><b>台積電</b><small>2330・股票</small><span class="p">2,150 <span class="neg" style="font-size:15px">-1.15%</span></span></a><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/0050/"><b>元大台灣50</b><small>0050・ETF</small><span class="p">90.9 <span class="neg" style="font-size:15px">-0.66%</span></span></a><a class="sc" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/0056/"><b>元大高股息</b><small>0056・ETF</small><span class="p">45.46 <span class="neg" style="font-size:15px">-0.66%</span></span></a></div>
+<a class="kbar" data-goatcounter-click="stocks-index-banner" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><span><b>想試試看自己會不會選股？</b>《誰是韭菜王》用 500 萬虛擬資金練買賣，全台同一個模擬股市一起比。</span><i>免費玩 ›</i></a>
+<h2>🎮 看完行情，用假錢練一下</h2>
+<div class="apps">
+<div class="app"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><div><b>誰是韭菜王｜模擬股市</b><p>全台同一個模擬股市，新聞有真有假、利多也會出盡。用 500 萬虛擬資金練買賣，賠的是假錢、學到的是真的。</p><a class="cta" data-goatcounter-click="stocks-dl-leekking" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8">App Store 免費下載</a></div></div>
+<div class="app pz"><img src="https://smartlife1210-ship-it.github.io/leekpuzzle/icon.webp" alt="韭菜轉珠"><div><b>韭菜轉珠｜台股題材轉珠 RPG</b><p>台灣50 變成角色，從 1990 萬點崩盤一路打到 AI 行情。一關 1～2 分鐘，把作空的空軍轉下來。</p><a class="cta" data-goatcounter-click="stocks-dl-puzzle-ios" href="https://apps.apple.com/tw/app/id6838192082?pt=129766516&amp;ct=news_page&amp;mt=8">App Store</a><a class="cta gp" data-goatcounter-click="stocks-dl-puzzle-play" href="https://play.google.com/store/apps/details?id=com.leekpuzzle.game&amp;referrer=utm_source%3Dnews_page%26utm_medium%3Dweb">Google Play</a> <a class="alt" href="https://smartlife1210-ship-it.github.io/leekpuzzle/">遊戲介紹 ›</a></div></div>
+</div></main>
+<footer><div class="wrap">
+<p>資料來源：臺灣證券交易所每日收盤行情、三大法人買賣超、融資融券、除權除息資料（政府資料開放授權條款第 1 版），每個交易日收盤後自動更新，不是即時報價；數字以證交所公告為準。本頁只整理公開資訊，不是投資建議。</p>
+<p><a href="https://smartlife1210-ship-it.github.io/leekking-site/news/">今日財經早報</a> · <a href="https://smartlife1210-ship-it.github.io/leekking-site/etf-dividend/">ETF 除息行事曆</a> · <a href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">台股休市日</a> · <a href="https://smartlife1210-ship-it.github.io/leekking-site/">誰是韭菜王</a> · <a href="https://smartlife1210-ship-it.github.io/leekpuzzle/">韭菜轉珠</a> · 思潮行者工作室出品</p>
+</div></footer>
+</body>
+</html>
