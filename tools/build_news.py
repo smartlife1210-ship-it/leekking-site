@@ -41,12 +41,12 @@ SECTIONS = {
 WEEK = "一二三四五六日"
 
 # 財經網站上方固定選單（每頁都放，看完一頁會再點下一頁）
-NAV = [("news/", "財經早報"), ("etf-dividend/", "ETF 除息"), ("holidays/", "休市日")]
+NAV = [("news/", "財經早報"), ("stocks/", "熱門個股"), ("etf-dividend/", "ETF 除息"), ("holidays/", "休市日")]
 NAV_CSS = "@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}"
 
 
 def nav_html(active):
-    items = [(p, n) for p, n in NAV if p != "holidays/" or (ROOT / "holidays" / "index.html").exists() or active == "holidays/"]
+    items = [(p, n) for p, n in NAV if p == "news/" or p == active or (ROOT / p / "index.html").exists()]
     return '<nav class="snav" aria-label="財經網站選單"><div class="wrap">' + "".join(
         f'<a class="{"on" if p == active else ""}" href="{SITE}{p}">{n}</a>' for p, n in items) + "</div></nav>"
 MAX_SUMMARY = 140  # 摘要上限（字），只寫重點、不抄原文
@@ -354,6 +354,10 @@ def sitemap(dates):
     if (ex / "index.html").exists():
         urls.append((SITE + "etf-dividend/", None))
         urls += [(SITE + f"etf-dividend/{p.name}", None) for p in sorted(ex.glob("????-??.html"))]
+    sd = ROOT / "stocks"
+    if (sd / "index.html").exists():
+        urls.append((SITE + "stocks/", None))
+        urls += [(SITE + f"stocks/{p.parent.name}/", None) for p in sorted(sd.glob("*/index.html"))]
     hd = ROOT / "holidays"
     if (hd / "index.html").exists():
         urls.append((SITE + "holidays/", None))

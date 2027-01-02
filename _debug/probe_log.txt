@@ -1,7 +1,0 @@
-stock_day ok
-t86 ok
-margin ok
-twt49u ok
-oa_t86 ok
-oa_margin ok
-oa_bwibbu ok
