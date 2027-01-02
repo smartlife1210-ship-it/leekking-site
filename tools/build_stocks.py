@@ -309,15 +309,17 @@ def inst_chart(items):
 # ---------- 網頁 ----------
 
 CSS2 = """
-.quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0}
-.quote .px{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
-.quote .chg{font-size:20px;font-weight:900}
-.quote .dt{color:var(--mute);font-size:14px}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
-.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.kv b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
-.kv span{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}
-.sum{background:#fff;border-left:5px solid var(--green);border-radius:10px;padding:10px 14px;margin:14px 0 0;font-size:15.5px}
+.sh{padding-top:16px}
+.sh h1{font-size:26px;margin:0}.sh h1 small{font-size:15px;color:var(--mute);font-weight:500;margin-left:4px}
+.quote{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:2px 0 10px}
+.quote .px{font-size:40px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}
+.quote .chg{font-size:18px;font-weight:900}
+.quote .dt{color:var(--mute);font-size:13.5px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kv div{padding:7px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.kv b{display:block;font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap}
+.kv span{font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum{background:#fff;border-left:5px solid var(--green);border-radius:10px;padding:9px 14px;margin:12px 0 0;font-size:15px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .rng{display:flex;flex-wrap:wrap;gap:6px}.rng .panes,.rng .lg{flex-basis:100%}
 .rng input{position:absolute;opacity:0;pointer-events:none}
@@ -349,7 +351,7 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 .kbar span{font-size:14.5px;line-height:1.5;flex:1}.kbar b{display:block;font-size:16px;color:#FFD54A}
 .kbar i{font-style:normal;font-weight:700;background:var(--red);border-radius:999px;padding:8px 14px;white-space:nowrap;font-size:14px}
 @media (max-width:860px){.two{grid-template-columns:1fr}.grid3s{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.quote .px{font-size:36px}
+@media (max-width:640px){.kv div{padding:6px 8px}.kv span{font-size:14.5px}.quote .px{font-size:36px}
 .kbar{flex-wrap:wrap}.kbar span{flex:1 1 60%}.kbar i{flex:1 0 100%;text-align:center}}
 """
 
@@ -432,7 +434,7 @@ def stock_page(code, name, kind, intro, d, others):
     cut = (dt.date.fromisoformat(date) - dt.timedelta(days=365)).isoformat()
     cash_12m = sum(v[0] for k, v in divs if k > cut)
     kv = [("開盤", fmt(o)), ("最高", fmt(h)), ("最低", fmt(lo)), ("成交量", f"{lots(vol):,} 張"),
-          ("52 週最高", fmt(hi52)), ("52 週最低", fmt(lo52)),
+          ("52週高", fmt(hi52)), ("52週低", fmt(lo52)),
           ("今年以來", f"{ytd:+.2f}%" if ytd is not None else "—")]
     ratio = d.get("ratio")
     if kind == "股票" and ratio:
@@ -508,22 +510,21 @@ def stock_page(code, name, kind, intro, d, others):
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
     oth = "".join(f'<a href="{URL}{oc}/">{esc(on)}（{oc}）</a>' for oc, on, *_ in others if oc != code)
 
-    body = f"""<div class="wrap head">
-<span class="kicker">{esc(kind)}</span>
-<h1>{esc(name)}（{code}）股價</h1>
-<p class="lead" style="font-size:15.5px">{esc(intro)}</p>
-<div class="quote"><span class="px {tone}">{fmt(c)}</span><span class="chg {tone}">{'+' if chg > 0 else ''}{fmt(chg)}（{pct:+.2f}%）</span><span class="dt">{md(date)}收盤</span></div>
-<div class="kv">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in kv)}</div>
-<p class="sum">{summary}</p>
+    body = f"""<div class="wrap head sh">
+<h1>{esc(name)} <small>{code}・{esc(kind)}</small></h1>
+<div class="quote"><span class="px {tone}">{fmt(c)}</span><span class="chg {tone}">{'▲' if chg > 0 else '▼' if chg < 0 else ''}{fmt(abs(chg))}（{pct:+.2f}%）</span><span class="dt">{md(date)}收盤</span></div>
 </div>
 <main class="wrap">
-<section><h2>📈 股價走勢＋成交量</h2><div class="box rng">{radios}<div class="panes">{panes}</div>
-<div class="lg"><span><i style="--c:{GREEN}"></i>收盤價</span><span><i style="--c:{GOLD}"></i>月線（20 日均）</span><span><i style="--c:{BROWN}"></i>季線（60 日均）</span><span>成交量：紅＝漲、綠＝跌</span></div>
-</div></section>
+<div class="box rng">{radios}<div class="panes">{panes}</div>
+<div class="lg"><span><i style="--c:{GREEN}"></i>收盤價</span><span><i style="--c:{GOLD}"></i>月線</span><span><i style="--c:{BROWN}"></i>季線</span><span>量：紅漲綠跌</span></div>
+</div>
+<div class="kv">{"".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in kv)}</div>
+<p class="sum">{summary}</p>
 {inst_html}
 <a class="kbar" data-goatcounter-click="stocks-leekking-banner" href="{esc(DL)}"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><span><b>看懂法人在買什麼了嗎？</b>《誰是韭菜王》用 500 萬虛擬資金，在全台同一個模擬股市練買賣，賠的是假錢。</span><i>免費玩 ›</i></a>
 <div class="two">{margin_html}{div_html}</div>
 <a class="pzbar" data-goatcounter-click="stocks-puzzle-banner" href="{PZ_SITE}"><img src="{PZ_ICON}" alt="韭菜轉珠"><span><b>{'台積電也在遊戲裡' if code == '2330' else '看完行情，休息一下？'}</b>《韭菜轉珠》把台灣50 變成角色，從萬點崩盤打到 AI 行情，把作空的空軍轉下來！</span><i>免費玩 ›</i></a>
+<section><h2>ℹ️ 關於{esc(name)}</h2><p class="lead" style="font-size:15.5px;margin:0">{esc(intro)}</p></section>
 <section class="faq"><h2>❓ 常見問題</h2>{faq_html}</section>
 <h2>🔎 其他熱門個股</h2><div class="past">{oth}<a href="{URL}">全部 ›</a></div>
 {GAMES}
