@@ -178,7 +178,8 @@ def update(stocks, today):
     years = [today.year, today.year - 1, today.year - 2]
     for y in years:
         mark = DATA / f"_divs_{y}.done"
-        if y != today.year and mark.exists():
+        done = set(mark.read_text().split()) if mark.exists() else set()
+        if y != today.year and set(codes) <= done:
             continue
         end = today if y == today.year else dt.date(y, 12, 31)
         try:
@@ -194,7 +195,7 @@ def update(stocks, today):
                 if d and cash:
                     data[c]["divs"][d.isoformat()] = [cash, prev]
         if y != today.year:
-            mark.write_text("ok")
+            mark.write_text(" ".join(codes))
 
     # 4. 即將除息（預告表）、本益比
     try:
