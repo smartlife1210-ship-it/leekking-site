@@ -241,6 +241,7 @@ def chart(rows, n):
                      f'<text x="{W - R + 6}" y="{yy + 4:.1f}" font-size="15" fill="#7A6A4E">{fmt(v, 1)}</text>')
     # 月份標示
     last_m = None
+    labels = []
     for i, r in enumerate(rows):
         mth = r[0][5:7]
         if mth != last_m:
@@ -249,8 +250,12 @@ def chart(rows, n):
             lab = f"{int(mth)}月" if n > 30 else f"{int(mth)}/{int(r[0][8:])}"
             if n <= 30 and last_m is not None:
                 lab = f"{int(mth)}/{int(r[0][8:])}"
-            parts.append(f'<text x="{xs[i]:.1f}" y="{H + VH + 18}" font-size="15" fill="#7A6A4E">{lab}</text>')
+            labels.append((xs[i], lab))
             last_m = mth
+    if len(labels) > 1 and labels[1][0] - labels[0][0] < 48:
+        labels.pop(0)
+    for x, lab in labels:
+        parts.append(f'<text x="{x:.1f}" y="{H + VH + 18}" font-size="15" fill="#7A6A4E">{lab}</text>')
     # 均線
     for series, color in ((m60, BROWN), (m20, GOLD)):
         pts = [f"{xs[i]:.1f},{y(v):.1f}" for i, v in enumerate(series) if v]
