@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_exdiv import HOLIDAYS, TZ, WEEK, esc, get, log, pick, roc_date  # noqa: E402
-from build_news import CSS, DL, NAV_CSS, PZ_ICON, PZ_IOS, PZ_PLAY, PZ_SITE, SITE, nav_html  # noqa: E402
+from build_news import CSS, DL, NAV_CSS, PZ_ICON, PZ_IOS, PZ_PLAY, PZ_SITE, SITE, nav_html, site_header  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "holidays"
@@ -280,8 +280,7 @@ def build_year(year, rows, years, now, updated):
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><a class="brand" href="{URL}">台股休市日<span>誰是韭菜王整理</span></a><a class="cta" data-goatcounter-click="holidays-dl-header" href="{esc(DL)}">免費玩模擬股市</a></div></header>
-{nav_html("holidays/")}
+{site_header("holidays/", "holidays-dl-header")}
 {body}
 <footer><div class="wrap">
 <p>資料來源：臺灣證券交易所「市場開休市日期」（政府資料開放授權條款第 1 版），每天自動檢查更新；實際以證交所公告為準。本頁只整理公開資訊，不是投資建議。</p>

@@ -43,11 +43,11 @@ h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25;margin:10px 0 6px;font-weig
 .q .y{display:block;font-size:12px;color:var(--mute)}
 .up{color:var(--red)}.down{color:var(--down)}
 .note{color:var(--mute);font-size:12.5px;margin:2px 0 0}
-nav.chips{position:sticky;top:56px;z-index:4;background:rgba(255,244,216,.96);border-bottom:1px solid var(--line);margin-top:14px}
+nav.chips{position:sticky;top:97px;z-index:4;background:rgba(255,244,216,.96);border-bottom:1px solid var(--line);margin-top:14px}
 nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:9px max(4vw,16px)}
 nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;white-space:nowrap}
 nav.chips a:hover{border-color:var(--green);color:var(--green)}
-section{scroll-margin-top:112px}
+section{scroll-margin-top:150px}
 h2{font-size:21px;font-weight:900;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
 h2 small{font-size:13px;color:var(--mute);font-weight:500}
 .tops{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -86,7 +86,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);colo
 footer a{color:var(--brown)}
 @media (max-width:860px){.tops,.grid,.apps{grid-template-columns:1fr}}
 @media (max-width:520px){.brand span{display:none}}
-@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}
+@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}header .bar{height:52px}.snav{border-top:1px solid var(--line)}.snav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.snav .wrap::-webkit-scrollbar{display:none}.snav a{flex:1 0 auto;text-align:center;color:var(--mute);text-decoration:none;font-size:15px;font-weight:700;padding:8px 10px 7px;white-space:nowrap;border-bottom:3px solid transparent}.snav a.on{color:var(--green);border-bottom-color:var(--green)}.snav a:hover{color:var(--green)}@media (min-width:861px){.snav a{flex:0 0 auto;padding:8px 18px 7px}}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
 .big div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
 .big div.hot{border-color:var(--red)}
@@ -131,13 +131,12 @@ footer a{color:var(--brown)}
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><a class="brand" href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">台股休市日<span>誰是韭菜王整理</span></a><a class="cta" data-goatcounter-click="holidays-dl-header" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8">免費玩模擬股市</a></div></header>
-<nav class="snav" aria-label="財經網站選單"><div class="wrap"><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/news/">財經早報</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">熱門個股</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/etf-dividend/">ETF 除息</a><a class="on" href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">休市日</a></div></nav>
+<header><div class="wrap bar"><img src="https://smartlife1210-ship-it.github.io/leekking-site/news/icon.png" alt="誰是韭菜王"><a class="brand" href="https://smartlife1210-ship-it.github.io/leekking-site/news/">韭菜王財經<span>每天 3 分鐘看懂市場</span></a><a class="cta" data-goatcounter-click="holidays-dl-header" href="https://apps.apple.com/tw/app/id6834386634?pt=129766516&amp;ct=news_page&amp;mt=8">免費玩模擬股市</a></div><nav class="snav" aria-label="財經網站選單"><div class="wrap"><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/news/">財經早報</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/stocks/">熱門個股</a><a class="" href="https://smartlife1210-ship-it.github.io/leekking-site/etf-dividend/">ETF 除息</a><a class="on" href="https://smartlife1210-ship-it.github.io/leekking-site/holidays/">休市日</a></div></nav></header>
 <div class="wrap head">
 <span class="kicker">台股休市日</span>
 <h1>2027 台股休市日一覽</h1>
 <p class="lead">過年封關、開紅盤、每個連假休幾天，還有休市前最後一天可以交易的日子，一頁看完。</p>
-<p class="upd">資料更新：2027/01/02 20:07（台灣時間）</p>
+<p class="upd">資料更新：2027/01/02 20:19（台灣時間）</p>
 <div class="big"><div class="hot"><b>2/1（一）</b><span>春節封關日（過年前最後交易日）</span></div><div class="hot"><b>2/11（四）</b><span>開紅盤（過年後第一個交易日）</span></div><div><b>19 天</b><span>2027 年平日休市（不含週末）</span></div></div>
 <div class="next">⏸️ 現在休市：<b>中華民國開國紀念日</b>，1/1（五）～1/3（日） 連休 3 天（現在休市中）<br>休市前最後交易日 <b>2026/12/31（四）</b>，1/4（一） 恢復交易。</div>
 </div>

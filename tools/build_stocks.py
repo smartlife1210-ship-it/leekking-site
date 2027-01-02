@@ -19,7 +19,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from build_exdiv import TZ, WEEK, esc, get, log, roc_date  # noqa: E402
-from build_news import CSS, DL, NAV_CSS, PZ_ICON, PZ_IOS, PZ_PLAY, PZ_SITE, SITE, nav_html  # noqa: E402
+from build_news import CSS, DL, NAV_CSS, PZ_ICON, PZ_IOS, PZ_PLAY, PZ_SITE, SITE, nav_html, site_header  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "stocks"
@@ -52,6 +52,20 @@ STOCKS = [
     ("00929", "復華台灣科技優息", "ETF", "從科技股裡挑殖利率較高的公司組成的 ETF，每月配息。"),
     ("00406A", "主動中信台灣收益", "ETF", "主動式 ETF，由基金經理人挑選台股，目標是穩定配息。"),
 ]
+
+GROUP = {"2330": "半導體", "2454": "半導體", "2303": "半導體", "6770": "記憶體", "2344": "記憶體", "2408": "記憶體",
+         "3481": "面板", "2409": "面板", "2317": "電子", "2308": "電子", "2327": "電子",
+         "2881": "金融", "2891": "金融", "1303": "傳產", "2603": "傳產"}
+FILTERS = ["全部", "ETF", "半導體", "記憶體", "面板", "電子", "金融", "傳產"]
+
+
+def spark(closes):
+    closes = closes[-20:]
+    lo, hi = min(closes), max(closes)
+    rng = (hi - lo) or 1
+    pts = " ".join(f"{i * 64 / (len(closes) - 1):.1f},{22 - (v - lo) / rng * 20:.1f}" for i, v in enumerate(closes))
+    col = RED if closes[-1] >= closes[0] else DOWN
+    return f'<svg viewBox="0 0 64 24" class="sp" aria-hidden="true"><polyline points="{pts}" fill="none" stroke="{col}" stroke-width="1.8"/></svg>'
 
 
 def num(s):
@@ -422,6 +436,21 @@ table.t th:first-child,table.t td:first-child{text-align:left}
 .sc:hover{border-color:var(--green)}
 .sc b{font-size:17px}.sc small{color:var(--mute);margin-left:6px}
 .sc .p{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px}
+.tools{display:flex;gap:8px;margin:14px 0 0}
+.tools input,.tools select{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 12px;min-height:44px}
+.tools input{flex:1}
+.fcs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.fcs::-webkit-scrollbar{display:none}
+.fc{flex:0 0 auto;font:inherit;font-size:14.5px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--ink)}
+.fc.on{background:var(--green);border-color:var(--green);color:#fff}
+.slist{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:6px;overflow:hidden}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 76px;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);text-decoration:none}
+.srow[hidden]{display:none}.srow:first-child{border-top:0}.srow:hover{background:#fff}
+.srow .nm{line-height:1.3}.srow .nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow .nm small{display:block;color:var(--mute);font-size:12px}
+.srow .px{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.srow .pc{text-align:center;font-weight:800;font-size:14px;border-radius:8px;padding:4px 0;font-variant-numeric:tabular-nums;background:#eee}
+.srow .pc.pos{background:var(--red);color:#fff}.srow .pc.neg{background:var(--down);color:#fff}
+svg.sp{width:64px;height:24px;display:block}
+@media (max-width:420px){.srow{grid-template-columns:minmax(0,1fr) 48px 70px 68px;gap:8px;padding:9px 12px}svg.sp{width:48px}}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 10px}
 .faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 2px;font-size:15px}
 .kbar{display:flex;align-items:center;gap:12px;margin:18px 0 0;background:var(--green);color:#fff;text-decoration:none;border-radius:16px;padding:12px 14px;box-shadow:0 5px 0 #0d2e19}
@@ -468,8 +497,7 @@ def shell(title, desc, canon, body, ld, active="stocks/", og_title=None):
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><a class="brand" href="{URL}">熱門個股<span>誰是韭菜王整理</span></a><a class="cta" data-goatcounter-click="stocks-dl-header" href="{esc(DL)}">免費玩模擬股市</a></div></header>
-{nav_html(active)}
+{site_header(active, "stocks-dl-header")}
 {body}
 <footer><div class="wrap">
 <p>資料來源：臺灣證券交易所每日收盤行情、三大法人買賣超、融資融券、除權除息資料（政府資料開放授權條款第 1 版），每個交易日收盤後自動更新，不是即時報價；數字以證交所公告為準。本頁只整理公開資訊，不是投資建議。</p>
@@ -634,18 +662,42 @@ def stock_page(code, name, kind, intro, d, others):
 
 
 def index_page(cards, updated):
-    items = "".join(
-        f'<a class="sc" href="{URL}{code}/"><b>{esc(name)}</b><small>{code}・{esc(kind)}</small>'
-        f'<span class="p">{fmt(c)} <span class="{"pos" if pct > 0 else "neg" if pct < 0 else ""}" style="font-size:15px">{pct:+.2f}%</span></span></a>'
-        for code, name, kind, c, pct in cards)
+    chips = "".join(f'<button type="button" class="fc{" on" if f == "全部" else ""}" data-f="{f}">{f}</button>' for f in FILTERS)
+    rows = "".join(
+        f'<a class="srow" href="{URL}{code}/" data-g="{esc(grp)}" data-k="{esc(name)} {code}" data-p="{pct:.4f}" data-i="{i}">'
+        f'<span class="nm"><b>{esc(name)}</b><small>{code}・{esc(grp)}</small></span>{sp}'
+        f'<span class="px">{fmt(c)}</span><span class="pc {"pos" if pct > 0 else "neg" if pct < 0 else ""}">{pct:+.2f}%</span></a>'
+        for i, (code, name, kind, grp, c, pct, sp) in enumerate(cards))
     body = f"""<div class="wrap head"><span class="kicker">熱門個股</span><h1>熱門台股、ETF 股價一覽</h1>
-<p class="lead">點進去看股價線圖、成交量、三大法人、融資融券和配息紀錄。每個交易日收盤後自動更新。</p>
-<p class="upd">資料更新：{esc(updated)}（台灣時間）</p></div>
-<main class="wrap"><div class="grid3s" style="margin-top:16px">{items}</div>
+<p class="upd">資料更新：{esc(updated)}（台灣時間）・點一檔看線圖、法人、新聞</p></div>
+<main class="wrap">
+<div class="tools"><input id="q" type="search" placeholder="搜尋名稱或代號，例如 台積電、0056" aria-label="搜尋股票">
+<select id="so" aria-label="排序"><option value="i">熱門排序</option><option value="up">漲最多</option><option value="dn">跌最多</option></select></div>
+<div class="fcs" role="group" aria-label="分類">{chips}</div>
+<div class="slist" id="sl">{rows}</div>
+<p class="note" id="none" hidden>找不到符合的股票。</p>
 <a class="kbar" data-goatcounter-click="stocks-index-banner" href="{esc(DL)}"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><span><b>想試試看自己會不會選股？</b>《誰是韭菜王》用 500 萬虛擬資金練買賣，全台同一個模擬股市一起比。</span><i>免費玩 ›</i></a>
-{GAMES}</main>"""
+{GAMES}</main>
+<script>{{
+const L=document.getElementById('sl'),Q=document.getElementById('q'),S=document.getElementById('so'),N=document.getElementById('none');
+let F='全部';
+const rows=[...L.children];
+function draw(){{
+  const q=Q.value.trim().toLowerCase();
+  const list=rows.filter(r=>(F==='全部'||r.dataset.g===F)&&(!q||r.dataset.k.toLowerCase().includes(q)));
+  const k=S.value;
+  list.sort((a,b)=>k==='up'?b.dataset.p-a.dataset.p:k==='dn'?a.dataset.p-b.dataset.p:a.dataset.i-b.dataset.i);
+  rows.forEach(r=>r.hidden=true);
+  list.forEach(r=>{{r.hidden=false;L.appendChild(r)}});
+  N.hidden=list.length>0;
+}}
+document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>{{
+  F=b.dataset.f;document.querySelectorAll('.fc').forEach(x=>x.classList.toggle('on',x===b));draw();
+}}));
+Q.addEventListener('input',draw);S.addEventListener('change',draw);
+}}</script>"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "熱門台股、ETF 股價一覽", "url": URL}
-    return shell("熱門台股、ETF 股價一覽：台積電、0050、0056…｜誰是韭菜王", "熱門台股和 ETF 的股價線圖、成交量、三大法人、融資融券和配息紀錄，每天收盤後自動更新。", URL, body, ld)
+    return shell("熱門台股、ETF 股價一覽：台積電、0050、0056…｜誰是韭菜王", "熱門台股和 ETF 的股價線圖、成交量、三大法人、融資融券、配息紀錄和相關新聞，每天收盤後自動更新。", URL, body, ld)
 
 
 def main():
@@ -664,7 +716,8 @@ def main():
         (OUT / code / "index.html").write_text(page, encoding="utf-8")
         daily = sorted(d["daily"].items())
         c, p = daily[-1][1][3], daily[-2][1][3]
-        cards.append((code, name, kind, c, (c / p - 1) * 100))
+        grp = "ETF" if kind == "ETF" else GROUP.get(code, "其他")
+        cards.append((code, name, kind, grp, c, (c / p - 1) * 100, spark([v[3] for _, v in daily])))
     if cards:
         (OUT / "index.html").write_text(index_page(cards, dt.datetime.now(TZ).strftime("%Y/%m/%d %H:%M")), encoding="utf-8")
     print(f"完成：{len(cards)} 檔")

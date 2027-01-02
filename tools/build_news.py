@@ -42,7 +42,14 @@ WEEK = "一二三四五六日"
 
 # 財經網站上方固定選單（每頁都放，看完一頁會再點下一頁）
 NAV = [("news/", "財經早報"), ("stocks/", "熱門個股"), ("etf-dividend/", "ETF 除息"), ("holidays/", "休市日")]
-NAV_CSS = "@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}"
+NAV_CSS = "@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}header .bar{height:52px}.snav{border-top:1px solid var(--line)}.snav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.snav .wrap::-webkit-scrollbar{display:none}.snav a{flex:1 0 auto;text-align:center;color:var(--mute);text-decoration:none;font-size:15px;font-weight:700;padding:8px 10px 7px;white-space:nowrap;border-bottom:3px solid transparent}.snav a.on{color:var(--green);border-bottom-color:var(--green)}.snav a:hover{color:var(--green)}@media (min-width:861px){.snav a{flex:0 0 auto;padding:8px 18px 7px}}"
+
+
+def site_header(active, click="news-dl-header"):
+    """每頁共用的上方：標誌＋免費玩按鈕，下面一排選單，整塊固定在最上面。"""
+    return (f'<header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王">'
+            f'<a class="brand" href="{SITE}news/">韭菜王財經<span>每天 3 分鐘看懂市場</span></a>'
+            f'<a class="cta" data-goatcounter-click="{click}" href="{esc(DL)}">免費玩模擬股市</a></div>{nav_html(active)}</header>')
 
 
 def nav_html(active):
@@ -144,11 +151,11 @@ h1{font-size:clamp(26px,4.4vw,38px);line-height:1.25;margin:10px 0 6px;font-weig
 .q .y{display:block;font-size:12px;color:var(--mute)}
 .up{color:var(--red)}.down{color:var(--down)}
 .note{color:var(--mute);font-size:12.5px;margin:2px 0 0}
-nav.chips{position:sticky;top:56px;z-index:4;background:rgba(255,244,216,.96);border-bottom:1px solid var(--line);margin-top:14px}
+nav.chips{position:sticky;top:97px;z-index:4;background:rgba(255,244,216,.96);border-bottom:1px solid var(--line);margin-top:14px}
 nav.chips .wrap{display:flex;gap:8px;overflow-x:auto;padding:9px max(4vw,16px)}
 nav.chips a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;white-space:nowrap}
 nav.chips a:hover{border-color:var(--green);color:var(--green)}
-section{scroll-margin-top:112px}
+section{scroll-margin-top:150px}
 h2{font-size:21px;font-weight:900;margin:30px 0 12px;display:flex;align-items:center;gap:8px}
 h2 small{font-size:13px;color:var(--mute);font-weight:500}
 .tops{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -214,8 +221,7 @@ def page(title, desc, canon, body, jsonld, og_title=None):
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><a class="brand" href="{SITE}news/">韭菜王財經早報<span>每天 3 分鐘看懂市場</span></a><a class="cta" href="{esc(DL)}">免費玩模擬股市</a></div></header>
-{nav_html("news/")}
+{site_header("news/")}
 {body}
 <footer><div class="wrap">
 <p>本頁每天自動整理各大媒體的公開新聞，只寫重點摘要，完整內容請點「看原文」到原網站閱讀。行情數字以各來源報導為準，可能有延遲或誤差。內容僅供參考，不是投資建議。</p>
