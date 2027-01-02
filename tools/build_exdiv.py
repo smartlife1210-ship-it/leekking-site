@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_news import CSS, DL, PZ_IOS, PZ_PLAY, PZ_SITE, PZ_ICON, SITE  # noqa: E402
+from build_news import CSS, DL, NAV_CSS, PZ_IOS, PZ_PLAY, PZ_SITE, PZ_ICON, SITE, nav_html  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "etf-dividend"
@@ -506,11 +506,12 @@ def build_month(ym, rows, all_months, holidays, now, updated):
 <meta property="og:locale" content="zh_TW">
 <link rel="icon" href="{SITE}news/icon.png">
 <script type="application/ld+json">{ld_s}</script>
-<style>{CSS}{EXTRA_CSS}</style>
+<style>{CSS}{NAV_CSS}{EXTRA_CSS}</style>
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><a class="brand" href="{URL}">ETF 除息行事曆<span>誰是韭菜王整理</span></a><a class="cta" data-goatcounter-click="exdiv-dl-header" href="{esc(DL)}">免費玩模擬股市</a></div></header>
+{nav_html("etf-dividend/")}
 {body}
 <footer><div class="wrap">
 <p>資料來源：臺灣證券交易所、證券櫃檯買賣中心「除權除息預告表」與每日收盤行情（政府資料開放授權條款第 1 版），每天自動更新；配息金額以發行投信公告為準，可能有延遲或異動。本頁只整理公開資訊，不是投資建議。</p>

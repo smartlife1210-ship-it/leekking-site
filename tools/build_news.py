@@ -39,6 +39,16 @@ SECTIONS = {
     "tech": ("科技產業", "💻"),
 }
 WEEK = "一二三四五六日"
+
+# 財經網站上方固定選單（每頁都放，看完一頁會再點下一頁）
+NAV = [("news/", "財經早報"), ("etf-dividend/", "ETF 除息"), ("holidays/", "休市日")]
+NAV_CSS = "@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.snav{background:var(--green)}.snav .wrap{display:flex;gap:4px;overflow-x:auto}.snav a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14.5px;font-weight:700;padding:8px 12px;opacity:.85;white-space:nowrap}.snav a.on{opacity:1;box-shadow:inset 0 -3px 0 #FFD54A}.snav a:hover{opacity:1}"
+
+
+def nav_html(active):
+    items = [(p, n) for p, n in NAV if p != "holidays/" or (ROOT / "holidays" / "index.html").exists() or active == "holidays/"]
+    return '<nav class="snav" aria-label="財經網站選單"><div class="wrap">' + "".join(
+        f'<a class="{"on" if p == active else ""}" href="{SITE}{p}">{n}</a>' for p, n in items) + "</div></nav>"
 MAX_SUMMARY = 140  # 摘要上限（字），只寫重點、不抄原文
 
 
@@ -200,11 +210,12 @@ def page(title, desc, canon, body, jsonld, og_title=None):
 <link rel="icon" href="{SITE}news/icon.png">
 <link rel="alternate" type="application/rss+xml" title="韭菜王財經早報" href="{SITE}news/feed.xml">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}</style>
+<style>{CSS}{NAV_CSS}</style>
 <script data-goatcounter="https://shujingtong.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header><div class="wrap bar"><img src="{SITE}news/icon.png" alt="誰是韭菜王"><a class="brand" href="{SITE}news/">韭菜王財經早報<span>每天 3 分鐘看懂市場</span></a><a class="cta" href="{esc(DL)}">免費玩模擬股市</a></div></header>
+{nav_html("news/")}
 {body}
 <footer><div class="wrap">
 <p>本頁每天自動整理各大媒體的公開新聞，只寫重點摘要，完整內容請點「看原文」到原網站閱讀。行情數字以各來源報導為準，可能有延遲或誤差。內容僅供參考，不是投資建議。</p>
@@ -235,7 +246,6 @@ def issue_html(d, all_dates, latest):
     ]
     if d.get("watch"):
         chips.append('<a href="#watch">接下來關注</a>')
-    chips.append(f'<a data-goatcounter-click="news-exdiv-chip" href="{SITE}etf-dividend/">📅 ETF 除息行事曆</a>')
     ticks = []
     for m in d.get("markets", []):
         t = tone(m.get("chg"))
@@ -344,6 +354,10 @@ def sitemap(dates):
     if (ex / "index.html").exists():
         urls.append((SITE + "etf-dividend/", None))
         urls += [(SITE + f"etf-dividend/{p.name}", None) for p in sorted(ex.glob("????-??.html"))]
+    hd = ROOT / "holidays"
+    if (hd / "index.html").exists():
+        urls.append((SITE + "holidays/", None))
+        urls += [(SITE + f"holidays/{p.name}", None) for p in sorted(hd.glob("????.html"))]
     rows = "".join(
         f"<url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for u, m in urls
     )
